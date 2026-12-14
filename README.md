@@ -1,8 +1,26 @@
-# Triangular lattices and Erdős Problem 99
+# Erdős Problem 99 — exceptional sizes and triangular lattices
 
 **Research drafts for open review** · [Send feedback](https://github.com/Mikarmk/erdos-99-one-third-bound/issues)
 
 [Erdős Problem 99](https://www.erdosproblems.com/99) asks whether every sufficiently large set of points in the plane that minimizes diameter subject to pairwise distances of at least one must contain an equilateral triangle of side one.
+
+## How frequent could exceptions be?
+
+[Full paper, 43 pages](exceptional-sizes.pdf) · [XeLaTeX source](exceptional-sizes.tex) · [Обсудить доказательство](https://github.com/Mikarmk/erdos-99-one-third-bound/issues)
+
+The paper opens with an English summary and a guide to the full proof in Russian. It is a research draft for independent review.
+
+Write $D_n$ for the least diameter. A size $n$ belongs to $\mathcal B$ if **at least one** minimizer of size $n$ contains no unit equilateral triangle. The proposed estimate is
+
+$$
+|\mathcal B\cap[1,X]|=O\left(\frac{X}{\log X}\right).
+$$
+
+It would follow that the set of sizes for which **every** minimizer contains a unit triangle has natural density one. This still allows infinitely many exceptional sizes. The paper also gives the uniform bound $O((\sqrt X+Y)/\log X)$ on the number of exceptions in $[X,X+Y]$ for $1\le Y\le X$.
+
+The proof uses two estimates. Parts I–III and the appendix locate the diameter of any large exceptional size within $O(1/k)$ of $k/\pi$ for some integer $k$. Part IV reduces the diameter by at least $2D_n^{-3/20}$ at a cost of $O(D_n/\log D_n)$ points. Together these bounds limit the number of exceptional sizes associated with each $k$.
+
+**По-русски.** На странице 29 сформулированы обе оценки числа исключений. На страницах 38–39 дан итоговый подсчёт. Части I–III и приложение обосновывают геометрическую редукцию. Вопрос о конечности множества исключений остаётся открытым.
 
 ## All points on one lattice
 
@@ -14,7 +32,7 @@
 
 [Four-page proof](lattice-bound.pdf) · [LaTeX source](lattice-bound.tex)
 
-Suppose a minimizing set $A$ of $n$ points contains no such triangle. The proposed bound holds for every triangular lattice $\Lambda$ of unit spacing, in any position and orientation.
+Suppose a minimizing set $A$ of $n$ points contains no unit equilateral triangle. The proposed bound holds for every triangular lattice $\Lambda$ of unit spacing, in any position and orientation.
 
 $$
 |A \cap \Lambda| \leq \frac{n}{3} + O(\sqrt{n}).
@@ -32,13 +50,15 @@ Theorem 3 of the four-page note gives triangle-free local minima whose diameter 
 
 ## Independent checks
 
-Please [open an issue](https://github.com/Mikarmk/erdos-99-one-third-bound/issues/new) with any corrections, counterexamples or references to earlier work. Two particularly useful checks are the simultaneous replacements in Lemma 2 and the distances between moving rows in Theorem 3.
+Please [open an issue](https://github.com/Mikarmk/erdos-99-one-third-bound/issues/new) with any corrections, counterexamples or references to earlier work. For the exceptional-size bound, the most useful places to check are the list argument in Part I §5, the layer count in Part II §6, and the rotation comparison and translations in Part IV §§2–5. For the one-third bound, see the simultaneous replacements in Lemma 2 and the distances between moving rows in Theorem 3.
 
 ## Build and check the notes
 
-Run the following commands in the repository with pdfLaTeX and Python 3 installed. The script checks the finite tables using only the standard library.
+Run these commands from the repository root. The long paper uses XeLaTeX with Cyrillic fonts. It selects Times New Roman or Liberation Serif for the body, with DejaVu Serif as a fallback. The headings and page furniture use the main font and Arial or DejaVu Sans. The two shorter notes use pdfLaTeX. The Python 3 script checks only the finite tables in the exact-lattice note using the standard library.
 
 ~~~sh
+xelatex -halt-on-error exceptional-sizes.tex
+xelatex -halt-on-error exceptional-sizes.tex
 pdflatex -halt-on-error all-on-lattice.tex
 pdflatex -halt-on-error all-on-lattice.tex
 python3 verify_lattice.py
