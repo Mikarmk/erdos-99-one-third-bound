@@ -1,0 +1,209 @@
+% Standalone pdfLaTeX source. Run pdflatex twice to resolve cross-references.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[left=27mm,right=27mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\definecolor{ink}{HTML}{174C61}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={The exact triangular lattice case of Erdos Problem 99},
+pdfauthor={},pdfsubject={Research draft on Erdos Problem 99}]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\head}[1]{\par\bigskip\noindent{\large\bfseries\color{ink}#1}\par\medskip}
+\makeatletter
+\def\ps@note{%
+  \def\@oddhead{\small\sffamily\color{ink}Erd\H{o}s Problem 99\hfill Research draft \enspace / \enspace 14 December 2026}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\small\sffamily\color{ink}Open for review\hfill\thepage}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+
+\noindent{\LARGE\bfseries The exact triangular lattice case\\[4pt]
+of Erd\H{o}s Problem 99\par}
+\medskip
+\noindent{\color{ink}\rule{\linewidth}{0.6pt}}\par
+\medskip
+\noindent A planar point set is \emph{separated} if all distances between
+distinct points are at least one. Let $D_n$ be the minimum diameter among
+all separated $n$-point sets in the plane.
+
+\begin{thm}
+Let $n\ge3$ and let $A$ be a separated $n$-point set of diameter $D_n$.
+If $A$ lies in one unit triangular lattice, then three points of $A$ form
+an equilateral triangle of side one.
+\end{thm}
+
+\noindent The comparison is with all planar competitors, which may leave
+the lattice. The theorem covers every $n\ge3$ under this hypothesis.
+The general \href{https://www.erdosproblems.com/99}{Erd\H{o}s question}
+allows arbitrary minimizers and remains open here.
+
+\head{1. Width and diameter}
+\noindent Assume that $A$ contains no unit equilateral triangle. After a
+rigid motion write its points as
+\[
+ [i,j]=(i+j/2,\sqrt3\,j/2),\qquad i,j\in\Z,\qquad
+ Q(i,j)=|[i,j]|^2=i^2+ij+j^2.
+\]
+Let $k$ be the largest range (maximum minus minimum) of $i,j,i+j$ on
+$A$. The identity $4Q=(2i+j)^2+3j^2$ and its analogues for $i$ and
+$i+j$ imply
+\[
+ D_n^2\ge\left\lceil 3k^2/4\right\rceil,
+ \qquad n\ge\frac{\pi}{2\sqrt3}D_n^2. \tag{1}
+\]
+The ceiling uses integrality of squared distances. For the second
+inequality, translate the lattice uniformly over a fundamental cell.
+A disk of diameter $d$ contains $\pi d^2/(2\sqrt3)$ sites on average,
+by dividing its area by the cell area $\sqrt3/2$. For $d<D_n$ every
+count is at most $n-1$. Letting $d$ tend to $D_n$ proves even the
+stronger bound with $n-1$ on the left.
+
+\head{2. Counting in pairs of rows}
+\noindent Subtract the minima of $i,j$ and put $s=\min_A(i+j)$. Then
+$0\le s\le k$ since some point has $i=0$. A containing region is
+\[
+ 0\le i,j\le k,\qquad s\le i+j\le s+k .
+\]
+The map $(i,j)\mapsto(k-i,k-j)$ replaces the region parameter $s$ by
+$k-s$, so we may assume $s\le k/2$. Row $j$ has $a_j=k+1-|j-s|$ sites,
+with $\max(0,s-j)\le i\le\min(k,s+k-j)$.
+
+In the union of two consecutive rows, the sites alternate in order
+of horizontal coordinate. Indeed, the shorter row is centred over
+the gaps of the longer one by the displayed index bounds. Every
+three consecutive sites form a unit equilateral triangle. Grouping
+them in disjoint triples and allowing the remainder gives at most
+$\lceil 2(a_j+a_{j+1})/3\rceil$ selected sites in the two rows.
+
+\newpage
+\noindent The total number of sites in the region is
+\[
+ N=(k+1)^2-\frac{s(s+1)+(k-s)(k-s+1)}2
+ \le\frac{3(k+1)^2+1}{4}.
+\]
+Pair rows $0,1$ then $2,3$ and so on. Each pair costs at most $2/3$
+above two thirds of its size. When $k$ is even the last row is
+unpaired, costing an extra $a_k/3=(s+1)/3$. Thus
+\[
+ n\le\frac{2N}{3}+
+ \begin{cases}
+ (k+1)/3& k\ \text{odd},\\
+ k/3+(k/2+1)/3& k\ \text{even}
+ \end{cases}
+ \ \le\frac{(k+1)(k+2)}{2}.
+\]
+For $k\ge9$ this gives
+\[
+ \frac{n}{k^2}\le\frac{(k+1)(k+2)}{2k^2}
+ \le\frac{55}{81}<\frac{\pi\sqrt3}{8},
+\]
+contradicting (1).
+
+\head{3. Finite comparisons}
+\noindent For each remaining $k$, the middle column sums the pair bounds
+for $s=0,\ldots,\lfloor k/2\rfloor$ in order, counting any unpaired row
+in full. For instance $k=4,s=2$ gives $5+6+3=14$.
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{c l c}
+\hline
+$k$ & Upper bounds for $n$ & Lower bound for $D_n^2$\\
+\hline
+1 & 2 & 1\\
+2 & 5, 6 & 3\\
+3 & 7, 9 & 7\\
+4 & 11, 13, 14 & 12\\
+5 & 15, 18, 19 & 19\\
+6 & 20, 24, 26, 27 & 27\\
+7 & 25, 29, 32, 33 & 37\\
+8 & 32, 37, 40, 43, 44 & 48\\
+\hline
+\end{tabular}
+\end{center}
+The case $k=1$ contradicts $n\ge3$. In the other cases we construct
+a separated set of at least $n$ points with strictly smaller diameter.
+Discarding surplus points preserves both properties.
+
+\medskip
+\noindent\textbf{Width 2.} If $D_n^2=3$, there are at most four points.
+Two distinct sites with the same pair of coordinate parities would
+be at least two apart. A unit square suffices. If $D_n^2\ge4$, use
+a regular pentagon of circumradius one and its centre. Its shortest
+chord exceeds one and its longest chord is strictly less than two.
+
+\medskip
+\noindent\textbf{Width 3.} A regular unit-sided octagon and its centre
+give nine points. Its radius exceeds one and its squared diameter is
+$1/\sin^2(\pi/8)=4+2\sqrt2<7$.
+
+\newpage
+\noindent\textbf{Width 4.} Take a square of circumradius $1/\sqrt2$
+and a concentric regular decagon of circumradius $1+1/\sqrt2$. Their
+sides have lengths one and $(1+1/\sqrt2)(\sqrt5-1)/2>1$. The difference
+in radii is one, so cross-distances are at least one. These fourteen
+points have squared diameter $6+4\sqrt2<12$.
+
+\medskip
+\noindent\textbf{Widths 5 and 7.} The lattice hexagon
+$\max(|i|,|j|,|i+j|)\le r$ has $1+3r(r+1)$ sites by summing row lengths.
+Its vertices lie on a circle of radius $r$ in three opposite pairs,
+so its diameter is $2r$. For $r=2$ we get 19 sites with squared diameter
+$16<19$. For $r=3$ we get 37 sites with squared diameter $36<37$.
+
+\medskip
+\noindent\textbf{Widths 6 and 8.} Use the following lattice patches.
+Each entry is the inclusive range of $i$ for that row $j$. A dash
+indicates an empty row.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{rcc}
+\hline
+$j$ & Width 6 competitor & Width 8 competitor\\
+\hline
+$-3$ & --- & $[0,3]$\\
+$-2$ & $[0,3]$ & $[-1,4]$\\
+$-1$ & $[-1,3]$ & $[-2,4]$\\
+$0$  & $[-2,3]$ & $[-3,3]$\\
+$1$  & $[-2,2]$ & $[-3,3]$\\
+$2$  & $[-2,1]$ & $[-3,2]$\\
+$3$  & $[-2,0]$ & $[-3,1]$\\
+$4$  & --- & $[-2,-1]$\\
+\hline
+Count & 27 & 44\\
+Centre $[u,u]$ & $[1/3,1/3]$ & $[1/4,1/4]$\\
+Maximum $4Q(i-u,j-u)$ & $76/3$ & $183/4$\\
+\hline
+\end{tabular}
+\end{center}
+For fixed $j$, the quadratic in $i$ is convex, so checking the two
+endpoints of each nonempty row gives the last line. Hence the patches
+lie in open disks of diameters $\sqrt{27}$ and $\sqrt{48}$, respectively.
+In each case the diameter is strictly smaller than the corresponding
+lower bound in (1). This exhausts all widths and proves the theorem.
+\hfill$\square$
+
+\head{Context and verification}
+\noindent H.~Huang,
+\href{https://hexagonmath.org/pdf/2612.00404v1}{The minimum diameter of nine
+planar points with pairwise distances at least one}, Theorem 1.3, gives
+the exact-lattice conclusion for $n\ge179$. An earlier
+\href{https://github.com/1337isnot1337/erdos-99/blob/e5ca7c87d9d48bb0ccc9a7ff820f5ce2fefc6902/docs/reports/target_c_triangular_lattice_triangle_free_source_exclusion_2026-09-30.md}{Erd\H{o}s 99 project report}
+gives $n\ge1090$. The row argument above is independent of both bounds.
+
+The accompanying \texttt{verify\_lattice.py} checks both tables by exact
+arithmetic. It can be run with standard Python 3.
+\end{document}
