@@ -4,6 +4,18 @@
 
 [Erdős Problem 99](https://www.erdosproblems.com/99) asks whether every sufficiently large set of points in the plane that minimizes diameter subject to pairwise distances of at least one must contain an equilateral triangle of side one.
 
+## Research notes
+
+[Оглавление на русском языке](notes/README.md) · [Summary of results](notes/erdos-99.md)
+
+The [research notes](notes/README.md) are working drafts in Russian. The general question remains open in this collection. The latest arguments can be checked separately.
+
+- [Essential blockers, §§ 8–10](notes/essential-blockers.md) studies a proposed counterexample with a convex unit-sided boundary and strict gaps at every interior point. The argument identifies the same set of interior points for every choice of obstacles to reflecting the boundary vertices, then follows this set along continuous motions.
+- [Capacity increments, §§ 1–11](notes/capacity-increments.md) proposes an estimate for how many points can be added when the allowed diameter increases by a bounded amount. It gives intervals of consecutive sizes at which every minimizer must contain a unit triangle, assuming the diameter localization for exceptional sizes.
+- [Adaptive cuts](notes/adaptive-cuts.md) proposes a stronger bound on the number of exceptional sizes than the estimate in the PDF below. Both estimates allow infinitely many exceptions.
+
+The [index](notes/README.md) links to the full arguments and five Python checks. The scripts test finite steps and examples. The asymptotic estimates still require mathematical review.
+
 ## How frequent could exceptions be?
 
 [Full paper, 43 pages](exceptional-sizes.pdf) · [XeLaTeX source](exceptional-sizes.tex) · [Обсудить доказательство](https://github.com/Mikarmk/erdos-99-one-third-bound/issues)
@@ -54,7 +66,7 @@ Please [open an issue](https://github.com/Mikarmk/erdos-99-one-third-bound/issue
 
 ## Build and check the notes
 
-Run these commands from the repository root. The long paper uses XeLaTeX with Cyrillic fonts. It selects Times New Roman or Liberation Serif for the body, with DejaVu Serif as a fallback. The headings and page furniture use the main font and Arial or DejaVu Sans. The two shorter notes use pdfLaTeX. The Python 3 script checks only the finite tables in the exact-lattice note using the standard library.
+Run these commands from the repository root. The long paper uses XeLaTeX with Cyrillic fonts. It selects Times New Roman or Liberation Serif for the body, with DejaVu Serif as a fallback. The headings and page furniture use the main font and Arial or DejaVu Sans. The two shorter notes use pdfLaTeX. The root Python 3 script checks only the finite tables in the exact-lattice note using the standard library.
 
 ~~~sh
 xelatex -halt-on-error exceptional-sizes.tex
