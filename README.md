@@ -12,10 +12,11 @@ The [research notes](notes/README.md) are working drafts in Russian. The general
 
 - [Essential blockers, §§ 8–10](notes/essential-blockers.md) studies a proposed counterexample with a convex unit-sided boundary and strict gaps at every interior point. The argument identifies the same set of interior points for every choice of obstacles to reflecting the boundary vertices, then follows this set along continuous motions.
 - [Rising paths, §§ 6–7](notes/rising-paths.md) gives a quantitative argument for disjoint paths of almost unit edges from the boundary layer towards the interior, conditional on the reduction to strict fillings. The exact unit paths in §§ 2–5 occur in a limit. See also [the second layer](notes/second-layer.md) and [equilibrium with prescribed loads](notes/blocker-stress.md).
+- [Supported paths](notes/supported-paths.md) shows how to exclude points whose close neighbours lie almost on one side. [Two directions](notes/two-directions.md) gives an alternative between paths with a smaller total gap and long rows near the boundary. The [local construction](notes/path-model.md) shows why even disjoint paths from every blocker with arbitrarily small total gap do not settle the question. It fails the test in § 5 of Supported paths.
 - [Capacity increments, §§ 1–11](notes/capacity-increments.md) proposes an estimate for how many points can be added when the allowed diameter increases by a bounded amount. It gives intervals of consecutive sizes at which every minimizer must contain a unit triangle, assuming the diameter localization for exceptional sizes.
 - [Adaptive cuts](notes/adaptive-cuts.md) proposes a stronger bound on the number of exceptional sizes than the estimate in the PDF below. Both estimates allow infinitely many exceptions.
 
-The [index](notes/README.md) links to the full arguments and five Python checks. The scripts test finite steps and examples. The asymptotic estimates still require mathematical review.
+The [index](notes/README.md) links to the full arguments and six Python checks. The scripts test finite steps and examples. The asymptotic estimates still require mathematical review.
 
 ## How frequent could exceptions be?
 
