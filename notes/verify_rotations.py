@@ -1,4 +1,4 @@
-"""Конечные проверки several-rotations.md и boundary-research.md.
+"""Конечные проверки разрезов, замены границы и нагрузки в кольце.
 
 Проверяем показатели, знаки при подсчёте по орбитам, а также
 непересечение интервалов абсцисс для конкретных разбиений высоты.
@@ -125,6 +125,66 @@ def check_chain():
         return total
 
 
+def check_cyclotomic_spans():
+    """Проверка § 4 exterior-exchange-hypothesis.md для нечётных k до 15."""
+
+    def divide(a, b):
+        # Деление на монический многочлен. Коэффициенты от младших к старшим.
+        rem = a[:]
+        deg = len(b) - 1
+        assert b[-1] == 1
+        quotient = [0] * (len(a) - deg)
+        for i in reversed(range(len(quotient))):
+            factor = rem[i + deg]
+            quotient[i] = factor
+            for j, coeff in enumerate(b):
+                rem[i + j] -= factor * coeff
+        return quotient, rem[:deg]
+
+    phi = {}
+    total = 0
+    for k in range(1, 16, 2):
+        poly = [-1] + [0] * (k - 1) + [1]
+        for j in range(1, k):
+            if k % j == 0:
+                poly, rem = divide(poly, phi[j])
+                assert not any(rem)
+        phi[k] = poly
+        if k == 1:
+            continue
+        p = next(j for j in range(2, k + 1) if k % j == 0)
+        minimum = k
+        # Ненулевой многочлен со значениями коэффициентов 0,1 и a_0=1.
+        # Начальные нули можно убрать без изменения размаха.
+        for mask in range(1, 1 << k, 2):
+            coeff = [(mask >> j) & 1 for j in range(k)]
+            _, rem = divide(coeff, poly)
+            total += 1
+            if not any(rem):
+                minimum = min(minimum, mask.bit_length() - 1)
+        assert minimum == k - k // p
+        assert minimum // 2 >= (k + 2) // 3
+    return total
+
+
+def check_turn_identity():
+    """Знаки в (16a) annular-load-hypothesis.md в рациональных координатах."""
+    total = 0
+    for t, bx, by, fx, fy in product((F(1, 12), F(1, 20)), range(-3, 4),
+                                      range(-3, 4), range(-3, 4), range(1, 5)):
+        c = (1 - t * t) / (1 + t * t)
+        s = 2 * t / (1 + t * t)
+        # Внутренняя нормаль (0,1), касательные (c,-s) и (c,s).
+        # b справа от вершины получается вычитанием J F из b слева.
+        ax, ay = bx + fy, by - fx
+        previous = -bx * c + by * s
+        current = -ax * c - ay * s
+        assert current - previous == -s * (ay + by) - c * fy
+        total += 1
+    return total
+
+
+
 if __name__ == "__main__":
     check_exponents()
     check_outer_row()
@@ -132,3 +192,5 @@ if __name__ == "__main__":
     print("Проверено полос", check_strip())
     print("Проверено пар наклонных разрезов", check_seams())
     print("Проверено цепочек", check_chain())
+    print("Проверено многочленов", check_cyclotomic_spans())
+    print("Проверено тождеств для поворота", check_turn_identity())
