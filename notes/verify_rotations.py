@@ -103,6 +103,28 @@ def check_outer_row():
         assert D("1.74") / a > 2 / D(".999")
 
 
+def check_half_step():
+    """§ 10.3. Сравнение границ при обоих концах полушага."""
+    with localcontext() as ctx:
+        ctx.prec = 60
+        a = D(".75").sqrt()
+        assert 1 - a < D(".134")
+        assert 3 / (2 + 2 * a) < 2 * a
+        assert D("1.134") - D(".5") < a
+        for index in range(501):
+            t = D(index) / 1000
+            error = 1 - (1 - t*t).sqrt()
+            zero = error**2 + (1 - t)**2
+            half = (D(".5") + error)**2 + (a - t)**2
+            assert abs(zero - (1 + 2*error - 2*t)) < D("1e-55")
+            assert abs(half - (1 + 3*error - 2*a*t)) < D("1e-55")
+            if index:
+                assert zero < 1 and half < 1
+        for j in range(1, 1001):
+            b = D(j) / 1000
+            assert (1-b)**2 + b*b/3 < 1
+
+
 def check_chain():
     with localcontext() as ctx:
         ctx.prec = 60
@@ -188,7 +210,8 @@ def check_turn_identity():
 if __name__ == "__main__":
     check_exponents()
     check_outer_row()
-    print("Проверены показатели степеней и граница потери длины.")
+    check_half_step()
+    print("Проверены показатели степеней, потеря длины и сдвиг на полшага.")
     print("Проверено полос", check_strip())
     print("Проверено пар наклонных разрезов", check_seams())
     print("Проверено цепочек", check_chain())
