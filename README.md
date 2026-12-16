@@ -10,6 +10,9 @@
 
 The [research notes](notes/README.md) are working drafts in Russian. The general question remains open in this collection. The latest arguments can be checked separately.
 
+- [Changing the boundary](notes/boundary-research.md) considers an optimal convex unit-sided polygon with strict gaps at every interior point. A replacement inside the same hull that drops even one corner while preserving the number of points must remove at least $cD$ original interior points. Sections 8–9 also give a minimum penetration depth of $11/(2\pi)+\eta_0$ for some $\eta_0>0$ using the local counting estimate in [Capacity increments, § 9](notes/capacity-increments.md).
+- [Loads and paths](notes/dual-research.md) gives an alternative between a long path with very small total gap and paths from every boundary vertex of small turning angle reaching a prescribed depth. In the second case the proof extracts disjoint segments. [Three rows](notes/ring-research.md) treats a specific arrangement near the boundary with an arbitrary number of joints.
+- [Several lattice orientations](notes/several-rotations.md) gives a conditional bound of $O_M(X^{1-1/(200000M)})$ for exceptional sizes admitting an optimizer with the orientation property in § 1. The construction in § 7 explains why the leading packing density with an $O(D)$ error does not imply this property.
 - [Repacking a disk](notes/local-repacking.md) treats every global minimizer of diameter $D$. For any fixed $\eta>0$, at least $(1-\eta)n$ centers admit the following bound simultaneously for $1\le s\le c_\eta\sqrt D$. If the exterior stays fixed, no replacement of the points in the disk of radius $s$ can increase their number. With equal counts, the two sets can be matched within $C_\eta s/D$.
 - [Inward paths](notes/inward-paths.md) and [one path at all depths](notes/all-depths.md) study strict fillings of an optimal convex unit-sided boundary. From a typical blocker, a single path reaches depth $cD$ with a total length excess at most $Cm^2/D$ up to the first visit to depth $m$, for every $2\le m\le cD$. [Paths in a cone, §§ 6–8](notes/cone-paths.md) gives disjoint triples of branches and a local estimate for deviations from a triangular lattice.
 - [Essential blockers, §§ 8–10](notes/essential-blockers.md) studies a proposed counterexample with a convex unit-sided boundary and strict gaps at every interior point. The argument identifies the same set of interior points for every choice of obstacles to reflecting the boundary vertices, then follows this set along continuous motions.
@@ -20,7 +23,7 @@ The [research notes](notes/README.md) are working drafts in Russian. The general
 - [Capacity increments, §§ 1–11](notes/capacity-increments.md) proposes an estimate for how many points can be added when the allowed diameter increases by a bounded amount. It gives intervals of consecutive sizes at which every minimizer must contain a unit triangle, assuming the diameter localization for exceptional sizes.
 - [Adaptive cuts](notes/adaptive-cuts.md) proposes a stronger bound on the number of exceptional sizes than the estimate in the PDF below. Both estimates allow infinitely many exceptions.
 
-The [index](notes/README.md) links to the full arguments and nine Python checks. The scripts test finite steps and examples. The asymptotic estimates still require mathematical review.
+The [index](notes/README.md) links to the full arguments and ten Python checks. The scripts test finite steps and examples. The asymptotic estimates still require mathematical review.
 
 ## How frequent could exceptions be?
 
