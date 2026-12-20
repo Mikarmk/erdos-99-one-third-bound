@@ -10,6 +10,19 @@
 
 The [research notes](notes/README.md) are working drafts in Russian. The general question remains open in this collection. The latest arguments can be checked separately.
 
+### Exchanges in a fixed hull
+
+The [two-corner argument](notes/two-vertices.md) starts from a hypothetical global minimizer consisting of a convex unit-sided polygon with obtuse angles, no other unit chords, and an interior filling with strict gaps. Drop the endpoints of a diameter, keep the other corners, and place enough interior points to reach $n-1$ points in total. The new points must stay more than one unit from all retained corners. If this is possible, the **removed old interior positions** must contain a chain joining the two endpoints with steps shorter than 2. In particular more than $D/2-1$ old interior positions must change.
+
+The proof uses a matching after either corner is deleted. Section 7 explains why a bound on the intersection of two disk unions on a regular boundary follows already from saturation and the two endpoint conditions. Section 8 tests subsets of candidates against individual rotated fillings. Existence of an improving exchange remains open.
+
+- [An obstruction to local exchanges](notes/local-obstruction.md) gives regular odd polygons for which almost every corner resists arbitrary one-corner replacements within radius of order $D^{1/5}/\log D$. The examples have a linear deficit in point count and are **not global minimizers**.
+- [Lattice exchanges](notes/lattice-exchange.md) and [the Hall deficit](notes/hall-budget.md) distinguish a gain from having more candidates than old positions from a gain detected by matching.
+- [An open-disk construction](notes/disk-bound.md) gives at least $\lceil \pi D^2/(2\sqrt3)+0.0182D\rceil$ points at diameter strictly below $D$ for $D\ge200000$. The note includes a comparison with stronger asymptotic bounds.
+- [Reproduction guide and results](notes/exchanges/README.md) lists the exact finite checks and the floating-point experiments separately.
+
+### Earlier notes
+
 - [Chains of removed interior points](notes/interior-chains.md) considers adding a point or losing the prescribed hull properties at the same point count, with diameter at most $D=D_n$. A chain of removed interior points with steps shorter than 6 spans $\Omega(D)$ if the new packing stays within a fixed distance $h_0<\sqrt3-1$ of the old hull, or if a contiguous arc of $\eta D$ old corners survives for fixed $\eta>0$. Without either restriction the lower bound is $(2\sqrt{2(\sqrt3-1)}-o(1))\sqrt D$.
 - [Rotating part of a filling](notes/rotation-graph.md) treats a hypothetical optimal regular odd polygon with a strict filling. Draw an arrow from $x$ to $y\ne x$ if rotating $x$ by one polygon step puts it less than one unit from $y$. One simple directed cycle contains all points that obstruct reflections of corners. Section 9 gives a dense nonoptimal example showing why the cycle alone is insufficient.
 - [Preserving a boundary layer](notes/boundary-core.md) considers a hypothetical globally optimal unit-sided polygon with a strict interior filling. If all interior points of depth at most $1+\sqrt3/2$ stay fixed, at most $n$ points fit at diameter $D_n$ anywhere in the plane. At equality the new hull again has $k$ unit sides. If an extra point fits even after changing the entire boundary, the removed points must contain a chain with steps shorter than 4 spanning at least $(2\sqrt[4]{3}-o(1))\sqrt D$. Section 9 gives a chain spanning at least $c\sqrt D$ using only removed interior points. If all corners stay fixed and an extra point fits, the removed interior points must contain a chain with steps shorter than 2 spanning at least $(\sqrt3/2-o(1))D_n$. The proof uses [completions of a fixed interior](notes/second-contour.md).
