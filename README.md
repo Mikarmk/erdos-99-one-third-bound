@@ -10,6 +10,16 @@
 
 The [research notes](notes/README.md) are working drafts in Russian. The general question remains open in this collection. The latest arguments can be checked separately.
 
+### Translated packings and paths across parallel cuts
+
+[Research map](notes/MASTER-PLAN.md) · [Round 1](notes/rounds/001/README.md) · [Round 2](notes/rounds/002/README.md) · [Round 3](notes/rounds/003/README.md) · [Checks and limits](notes/VERIFIED.md)
+
+The [two-copy test](notes/last-point-independent.md) asks whether two packings can be combined to reduce the diameter while keeping all $n$ points. It tracks conflicts at both distance thresholds. The [layer argument](notes/shift-independent.md) bounds how many points are lost when the diameter is reduced.
+
+[Round 3](notes/rounds/003/README.md) combines the two arguments. For a set of $n$ points separated by at least one unit, assume its diameter $D$ satisfies $n\ge M_{<}(D)-o(D)$, where $M_{<}(D)$ is the maximum size at strictly smaller diameter. Draw an edge from $x$ to $y$ when $\lVert x+\sqrt7\,u-y\rVert<1$. For each unit vector $u$ and all sufficiently large $D$, the draft derives more than $2.718D$ vertex-disjoint paths crossing the entire strip $\lvert x\cdot u\rvert\le \sqrt3 D/(4\sqrt7)$ in the centered coordinates of the note.
+
+Section 5 also rules out a particular separator argument on large regular odd polygons for translations of length $1\le h\le\sqrt7$. The exact matching of path endpoints by long edges remains unresolved.
+
 ### Exchanges in a fixed hull
 
 The [two-corner argument](notes/two-vertices.md) starts from a hypothetical global minimizer consisting of a convex unit-sided polygon with obtuse angles, no other unit chords, and an interior filling with strict gaps. Drop the endpoints of a diameter, keep the other corners, and place enough interior points to reach $n-1$ points in total. The new points must stay more than one unit from all retained corners. If this is possible, the **removed old interior positions** must contain a chain joining the two endpoints with steps shorter than 2. In particular more than $D/2-1$ old interior positions must change.

@@ -8,12 +8,21 @@
 python3 -B notes/verify_lattice_exchange.py
 python3 -B notes/exchanges/check_two_vertices.py
 python3 -B notes/exchanges/check_panels.py
+python3 -B notes/exchanges/check_flow.py
+python3 -B notes/exchanges/check_eleven.py
+python3 -B notes/exchanges/check_shift.py
 python3 -B notes/exchanges/check_disk.py
 python3 -B notes/exchanges/pin_windows.py
 python3 -B notes/exchanges/hall_scan.py --angles 60 --mesh .05
 python3 -B notes/exchanges/hall_scan.py --angles 60 --mesh .05 --single-blocker
 python3 -B notes/exchanges/witnesses.py
 ~~~
+
+## Новые проверки
+
+* [Покрытия путями](check_flow.py) проверяет расчёты [раунда 003](../rounds/003/README.md), оба примера перестройки девятиугольника и 65 536 малых графов. Коэффициенты проверяются рационально, расстояния после движения вершин вычисляются с плавающей точкой.
+* [Правильный 11-угольник](check_eleven.py) и [число замен](check_shift.py) относятся к [раунду 002](../rounds/002/README.md).
+* Контрольные журналы содержат [повороты и оставленные вершины](../rounds/002/pilot.txt), [сканирование углов](hall_scan_60.txt), [случай одного препятствия](single_60.txt) и [явные замены](witnesses.txt). [Реестр проверок](../VERIFIED.md) отделяет конечные вычисления от асимптотических утверждений.
 
 ## Что проверяется точно
 

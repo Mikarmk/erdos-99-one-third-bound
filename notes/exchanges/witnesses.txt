@@ -1,0 +1,65 @@
+best old rotation=14 degrees
+  reflections blocked=5/101
+  reflections blocked=11/101
+  reflections blocked=11/101
+k=101 angle=1 gap=3 W=1 N=0 radius=1.00000
+k=101 angle=2 gap=3 W=1 N=0 radius=1.00000
+k=101 angle=3 gap=8 W=1 N=0 radius=1.00000
+k=101 angle=4 gap=5 W=1 N=0 radius=1.00000
+k=101 angle=5 gap=4 W=1 N=0 radius=1.00000
+k=101 angle=7 gap=4 W=1 N=0 radius=1.00000
+k=101 angle=8 gap=9 W=1 N=0 radius=1.00000
+k=101 angle=9 gap=4 W=1 N=0 radius=1.00000
+k=101 angle=10 gap=2 W=1 N=0 radius=1.00000
+k=101 angle=11 gap=9 W=1 N=0 radius=1.00000
+k=101 angle=12 gap=7 W=1 N=0 radius=1.00000
+k=101 angle=13 gap=6 W=1 N=0 radius=1.00000
+k=101 angle=14 gap=8 W=1 N=0 radius=1.00000
+k=101 angle=15 gap=3 W=1 N=0 radius=1.00000
+k=101 angle=16 gap=2 W=1 N=0 radius=1.00000
+k=101 angle=17 gap=5 W=1 N=0 radius=1.00000
+k=101 angle=18 gap=6 W=1 N=0 radius=1.00000
+k=101 angle=20 gap=4 W=1 N=0 radius=1.00000
+k=101 angle=21 gap=4 W=1 N=0 radius=1.00000
+k=101 angle=22 gap=7 W=1 N=0 radius=1.00000
+k=101 angle=23 gap=4 W=1 N=0 radius=1.00000
+k=101 angle=24 gap=8 W=1 N=0 radius=1.00000
+k=101 angle=25 gap=9 W=1 N=0 radius=1.00000
+k=101 angle=26 gap=8 W=1 N=0 radius=1.00000
+k=101 angle=27 gap=8 W=1 N=0 radius=1.00000
+k=101 angle=28 gap=7 W=1 N=0 radius=1.00000
+k=101 angle=29 gap=8 W=1 N=0 radius=1.00000
+k=101 angle=30 gap=6 W=1 N=0 radius=1.00000
+k=101 angle=31 gap=8 W=1 N=0 radius=1.00000
+k=101 angle=32 gap=7 W=2 N=1 radius=1.73205
+k=101 angle=33 gap=8 W=2 N=1 radius=1.73205
+k=101 angle=34 gap=8 W=2 N=1 radius=1.73205
+k=101 angle=35 gap=9 W=2 N=1 radius=1.73205
+k=101 angle=36 gap=8 W=2 N=1 radius=1.73205
+k=101 angle=37 gap=4 W=2 N=1 radius=1.73205
+k=101 angle=38 gap=7 W=2 N=1 radius=1.73205
+k=101 angle=58 gap=3 W=1 N=0 radius=1.00000
+k=101 angle=59 gap=3 W=1 N=0 radius=1.00000
+k=101 wins=38, failures=17, sizes={1: 31, 2: 7}
+best old rotation=0 degrees
+  reflections blocked=9/151
+  reflections blocked=9/151
+  reflections blocked=9/151
+k=151 angle=27 gap=2 W=2 N=1 radius=1.73205
+k=151 angle=28 gap=2 W=2 N=1 radius=1.73205
+k=151 angle=32 gap=2 W=2 N=1 radius=1.73205
+k=151 angle=33 gap=2 W=2 N=1 radius=1.73205
+k=151 wins=4, failures=20, sizes={2: 4}
+best old rotation=13 degrees
+  reflections blocked=1/201
+  reflections blocked=25/201
+  reflections blocked=25/201
+k=201 angle=0 gap=13 W=1 N=0 radius=1.00000
+k=201 angle=3 gap=10 W=1 N=0 radius=1.00000
+k=201 angle=31 gap=8 W=1 N=0 radius=1.00000
+k=201 angle=34 gap=1 W=7 N=6 radius=3.60555
+k=201 angle=49 gap=8 W=1 N=0 radius=1.00000
+k=201 angle=52 gap=1 W=1 N=0 radius=1.00000
+k=201 angle=54 gap=3 W=1 N=0 radius=1.00000
+k=201 angle=57 gap=10 W=1 N=0 radius=1.00000
+k=201 wins=8, failures=9, sizes={1: 7, 7: 1}
