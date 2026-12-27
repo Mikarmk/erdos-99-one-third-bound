@@ -10,6 +10,12 @@
 
 The [research notes](notes/README.md) are working drafts in Russian. The general question remains open in this collection. The latest arguments can be checked separately.
 
+### Unit triangles on short arcs
+
+[Round 11](notes/rounds/011/README.md) gives a conditional result for a contact group held in place with at most one extra constraint, under the size and boundary hypotheses of [Note 13](notes/rounds/011/13-pairs.md). If its maximum depth stays bounded, the group contains $\Omega(D)$ exact unit triangles over a fixed admissible arc as short as $0.01$ radians. [Note 17](notes/rounds/011/17-arcs.md) traces two vertices of each triangle back to the inner chain along unit contacts. A separate [matching test](notes/rounds/011/14-local.md) bounds the number of trial points deeper than $3.295$ and $2\sqrt3$.
+
+The triangles can first appear in a limiting configuration. Proving that every original minimizer contains one remains open. Run `python3 -B notes/exchanges/check_round_eleven.py --tables` with Python 3.10+ and Node.js to reproduce the finite checks.
+
 ### Minimum depth and contacts in a strip
 
 [Round 10](notes/rounds/010/README.md) bounds the [minimum radial gap](notes/rounds/010/14-four.md) by $2\sqrt3-o(1)$ from below in every direction under the sublinear depth and size assumptions of Round 9. The proof counts contacts on five nearly triangular rows and uses strict convexity in the finite configurations. A [strip argument](notes/rounds/010/15-gates.md) limits the dimension of infinitesimal motions at the first attainment of certain rational densities. A [matching criterion](notes/rounds/010/11-cover.md) uses distances just below two and exact contacts in one disk.
