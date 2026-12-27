@@ -10,6 +10,12 @@
 
 The [research notes](notes/README.md) are working drafts in Russian. The general question remains open in this collection. The latest arguments can be checked separately.
 
+### Depth and arithmetic subsets
+
+[Round 9](notes/rounds/009/README.md) raises the [depth threshold](notes/rounds/009/04-triangle.md) to $3.6001$ and allows $o(D)$ exceptions of arbitrary depth. A [bound for strictly convex unit chains](notes/rounds/009/10-arcs.md) and a [count of support contacts](notes/rounds/009/12-orbits.md) give a matching criterion for up to $D^{1/3+1/10000}$ arithmetic subsets of arbitrary size and depth. A [combined criterion](notes/rounds/009/14-exchange.md) only restricts points beyond the threshold, using the number of trial points in one interior disk.
+
+These results assume a strict filling at the threshold. Constructing a trial set that violates Hall's condition for every such filling remains open. Run `python3 -B notes/exchanges/check_round_nine.py` for finite checks. The optional `--tables` flag rebuilds nine strip graphs with Node.js.
+
 ### Opposite sides and the lattice inside the packing
 
 [Round 8](notes/rounds/008/README.md) raises the [depth threshold](notes/rounds/008/04-triangle.md) for unrestricted trial sets to $3.223$ and gives a [matching criterion](notes/rounds/008/13-grains.md) for lattice subsets at arbitrary depth. For a regular boundary, the [number of contacts](notes/rounds/008/20-regular.md) with a single set having rational squared distances is bounded by an absolute constant. For odd order the [explicit bound is 26](notes/rounds/008/21-circles.md) with distinct vertices on both sides. A [face area argument](notes/rounds/008/22-faces.md) treats sparse trials on any admissible boundary. In a nearly full packing under the strict filling hypothesis, a pinned group would need [at least $(1-o(1))k$ points](notes/rounds/008/09-force.md) deeper than $3\sqrt3/2$, where $k$ is the number of boundary vertices.
