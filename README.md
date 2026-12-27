@@ -10,6 +10,12 @@
 
 The [research notes](notes/README.md) are working drafts in Russian. The general question remains open in this collection. The latest arguments can be checked separately.
 
+### Exchanges and loops
+
+[Round 6](notes/rounds/006/README.md) gives a necessary matching condition for a hypothetical strict filling at the critical size. Remove one of the $k$ boundary points. Take any trial set of interior points at distance at least one from each other and from the remaining boundary. If the set has at most $(3/10-\epsilon)k$ unit pairs for a fixed $\epsilon>0$, then for sufficiently large diameter each trial point can be [matched to a distinct original interior point](notes/rounds/006/22-sharper.md) at distance strictly below one. This also holds under a [condition on pairs away from the boundary](notes/rounds/006/20-global.md). [Equality in Hall's condition](notes/rounds/006/21-tight.md) imposes extra restrictions. A trial set contradicting these conditions has yet to be constructed.
+
+A separate argument studies a [loop of labelled placements](notes/rounds/006/10-winding.md). The [critical clearance on a loop](notes/rounds/006/16-levels.md) is strictly smaller than the maximum clearance at an individual placement in the same component. Pinning at the upper level involves distances greater than one. The unit-distance question remains open. Run the finite checks with `python3 -B notes/exchanges/check_round_six.py`.
+
 ### Pinned subsets and an additional force
 
 [Round 5](notes/rounds/005/README.md) studies what must happen if the release test from Round 4 removes every interior point at the critical size. A [connected subsystem](notes/rounds/005/01-stresses.md) then admits a motion, but a single additional inequality on the velocity of one point rules out every nonzero motion. The [size estimate](notes/rounds/005/11-size.md) for such a system with an inward force is at least $(3\sqrt{3}/2-o(1))D$, where $D$ is the diameter. Proving that some subsystem is pinned by its unit contacts alone remains open.
