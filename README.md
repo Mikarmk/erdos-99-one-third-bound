@@ -10,6 +10,77 @@
 
 The [research notes](notes/README.md) are working drafts in Russian. The general question remains open in this collection. The latest arguments can be checked separately.
 
+### Unit triangles on short arcs
+
+[Round 11](notes/rounds/011/README.md) gives a conditional result for a contact group held in place with at most one extra constraint, under the size and boundary hypotheses of [Note 13](notes/rounds/011/13-pairs.md). If its maximum depth stays bounded, the group contains $\Omega(D)$ exact unit triangles over a fixed admissible arc as short as $0.01$ radians. [Note 17](notes/rounds/011/17-arcs.md) traces two vertices of each triangle back to the inner chain along unit contacts. A separate [matching test](notes/rounds/011/14-local.md) bounds the number of trial points deeper than $3.295$ and $2\sqrt3$.
+
+The triangles can first appear in a limiting configuration. Proving that every original minimizer contains one remains open. Run `python3 -B notes/exchanges/check_round_eleven.py --tables` with Python 3.10+ and Node.js to reproduce the finite checks.
+
+### Minimum depth and contacts in a strip
+
+[Round 10](notes/rounds/010/README.md) bounds the [minimum radial gap](notes/rounds/010/14-four.md) by $2\sqrt3-o(1)$ from below in every direction under the sublinear depth and size assumptions of Round 9. The proof counts contacts on five nearly triangular rows and uses strict convexity in the finite configurations. A [strip argument](notes/rounds/010/15-gates.md) limits the dimension of infinitesimal motions at the first attainment of certain rational densities. A [matching criterion](notes/rounds/010/11-cover.md) uses distances just below two and exact contacts in one disk.
+
+The existence of a pinned subset without an extra constraint remains open. Run `python3 -B notes/exchanges/check_round_ten.py --tables` for the finite checks. The strip tables require Node.js.
+
+### Depth and arithmetic subsets
+
+[Round 9](notes/rounds/009/README.md) raises the [depth threshold](notes/rounds/009/04-triangle.md) to $3.6001$ and allows $o(D)$ exceptions of arbitrary depth. A [bound for strictly convex unit chains](notes/rounds/009/10-arcs.md) and a [count of support contacts](notes/rounds/009/12-orbits.md) give a matching criterion for up to $D^{1/3+1/10000}$ arithmetic subsets of arbitrary size and depth. A [combined criterion](notes/rounds/009/14-exchange.md) only restricts points beyond the threshold, using the number of trial points in one interior disk.
+
+These results assume a strict filling at the threshold. Constructing a trial set that violates Hall's condition for every such filling remains open. Run `python3 -B notes/exchanges/check_round_nine.py` for finite checks. The optional `--tables` flag rebuilds nine strip graphs with Node.js.
+
+### Opposite sides and the lattice inside the packing
+
+[Round 8](notes/rounds/008/README.md) raises the [depth threshold](notes/rounds/008/04-triangle.md) for unrestricted trial sets to $3.223$ and gives a [matching criterion](notes/rounds/008/13-grains.md) for lattice subsets at arbitrary depth. For a regular boundary, the [number of contacts](notes/rounds/008/20-regular.md) with a single set having rational squared distances is bounded by an absolute constant. For odd order the [explicit bound is 26](notes/rounds/008/21-circles.md) with distinct vertices on both sides. A [face area argument](notes/rounds/008/22-faces.md) treats sparse trials on any admissible boundary. In a nearly full packing under the strict filling hypothesis, a pinned group would need [at least $(1-o(1))k$ points](notes/rounds/008/09-force.md) deeper than $3\sqrt3/2$, where $k$ is the number of boundary vertices.
+
+Freeing a wall in a straight strip can [preserve density on an open set](notes/rounds/008/07-envelopes.md). Under additional bounds on depth, the relevant interval must exhibit continuous, nonconstant density. [Opposite boundary profiles](notes/rounds/008/15-profiles.md) and [the lattice at depth](notes/rounds/008/17-seam.md) impose further restrictions. The general existence of a pinned group is still open. Run selected finite checks with `python3 -B notes/exchanges/check_round_eight.py`.
+
+### Depth and rearrangement of rows
+
+[Round 7](notes/rounds/007/README.md) extends the matching test to trial sets with at most $(1/3-\epsilon)k$ unit pairs. The [depth estimate](notes/rounds/007/09-force.md) also allows an arbitrary number of unit pairs up to depth $2.7948477$.
+
+A [distribution argument](notes/rounds/007/13-oscillation.md) treats rows at any fixed finite list of depths. It uses the depth of a point and its position along a boundary side. Under a [bound on total depth](notes/rounds/007/14-excess.md), a pinned group in a nearly full packing forces a two-dimensional component in the limiting distribution on its inner chain. This leads to a [strip packing problem](notes/rounds/007/16-wall.md) with one free wall. The general existence of a pinned group remains open. Run the finite checks with `python3 -B notes/exchanges/check_round_seven.py`.
+
+### Exchanges and loops
+
+[Round 6](notes/rounds/006/README.md) gives a necessary matching condition for a hypothetical strict filling at the critical size. Remove one of the $k$ boundary points. Take any trial set of interior points at distance at least one from each other and from the remaining boundary. If the set has at most $(3/10-\epsilon)k$ unit pairs for a fixed $\epsilon>0$, then for sufficiently large diameter each trial point can be [matched to a distinct original interior point](notes/rounds/006/22-sharper.md) at distance strictly below one. This also holds under a [condition on pairs away from the boundary](notes/rounds/006/20-global.md). [Equality in Hall's condition](notes/rounds/006/21-tight.md) imposes extra restrictions. A trial set contradicting these conditions has yet to be constructed.
+
+A separate argument studies a [loop of labelled placements](notes/rounds/006/10-winding.md). The [critical clearance on a loop](notes/rounds/006/16-levels.md) is strictly smaller than the maximum clearance at an individual placement in the same component. Pinning at the upper level involves distances greater than one. The unit-distance question remains open. Run the finite checks with `python3 -B notes/exchanges/check_round_six.py`.
+
+### Pinned subsets and an additional force
+
+[Round 5](notes/rounds/005/README.md) studies what must happen if the release test from Round 4 removes every interior point at the critical size. A [connected subsystem](notes/rounds/005/01-stresses.md) then admits a motion, but a single additional inequality on the velocity of one point rules out every nonzero motion. The [size estimate](notes/rounds/005/11-size.md) for such a system with an inward force is at least $(3\sqrt{3}/2-o(1))D$, where $D$ is the diameter. Proving that some subsystem is pinned by its unit contacts alone remains open.
+
+The [first layer](notes/rounds/005/10-flip.md) has at most as many points as the boundary in a suitable extremal placement. [Examples below the critical size](notes/rounds/005/08-counter.md) show that a complete first layer is compatible with release. Run the finite checks with `python3 -B notes/exchanges/check_round_five.py`.
+
+### Strict fillings and pinned points
+
+[Round 4](notes/rounds/004/README.md) checks the reduction to an equilateral convex boundary and gives a [finite test for strict fillings](notes/rounds/004/12-release.md). For a fixed polygon and a given number of interior points, it suffices to consider placements whose unit contacts have full rank in the interior coordinates. Repeated linear feasibility tests determine whether all interior contacts can be released. The missing step is to prove that a nonempty pinned subset always survives at the target size for every sufficiently large candidate.
+
+A [separate bound](notes/rounds/004/08-crystal.md) forces exact triangles in packings with enough active constraints. [Taking convex combinations](notes/rounds/004/11-mixture.md) explains why the triangles can disappear in the original packing. Run the finite examples with `python3 -B notes/exchanges/check_round_four.py` from the repository root.
+
+### Translated packings and paths across parallel cuts
+
+[Research map](notes/MASTER-PLAN.md) · [Round 1](notes/rounds/001/README.md) · [Round 2](notes/rounds/002/README.md) · [Round 3](notes/rounds/003/README.md) · [Checks and limits](notes/VERIFIED.md)
+
+The [two-copy test](notes/last-point-independent.md) asks whether two packings can be combined to reduce the diameter while keeping all $n$ points. It tracks conflicts at both distance thresholds. The [layer argument](notes/shift-independent.md) bounds how many points are lost when the diameter is reduced.
+
+[Round 3](notes/rounds/003/README.md) combines the two arguments. For a set of $n$ points separated by at least one unit, assume its diameter $D$ satisfies $n\ge M_{<}(D)-o(D)$, where $M_{<}(D)$ is the maximum size at strictly smaller diameter. Draw an edge from $x$ to $y$ when $\lVert x+\sqrt7\,u-y\rVert<1$. For each unit vector $u$ and all sufficiently large $D$, the draft derives more than $2.718D$ vertex-disjoint paths crossing the entire strip $\lvert x\cdot u\rvert\le \sqrt3 D/(4\sqrt7)$ in the centered coordinates of the note.
+
+Section 5 also rules out a particular separator argument on large regular odd polygons for translations of length $1\le h\le\sqrt7$. The exact matching of path endpoints by long edges remains unresolved.
+
+### Exchanges in a fixed hull
+
+The [two-corner argument](notes/two-vertices.md) starts from a hypothetical global minimizer consisting of a convex unit-sided polygon with obtuse angles, no other unit chords, and an interior filling with strict gaps. Drop the endpoints of a diameter, keep the other corners, and place enough interior points to reach $n-1$ points in total. The new points must stay more than one unit from all retained corners. If this is possible, the **removed old interior positions** must contain a chain joining the two endpoints with steps shorter than 2. In particular more than $D/2-1$ old interior positions must change.
+
+The proof uses a matching after either corner is deleted. Section 7 explains why a bound on the intersection of two disk unions on a regular boundary follows already from saturation and the two endpoint conditions. Section 8 tests subsets of candidates against individual rotated fillings. Existence of an improving exchange remains open.
+
+- [An obstruction to local exchanges](notes/local-obstruction.md) gives regular odd polygons for which almost every corner resists arbitrary one-corner replacements within radius of order $D^{1/5}/\log D$. The examples have a linear deficit in point count and are **not global minimizers**.
+- [Lattice exchanges](notes/lattice-exchange.md) and [the Hall deficit](notes/hall-budget.md) distinguish a gain from having more candidates than old positions from a gain detected by matching.
+- [An open-disk construction](notes/disk-bound.md) gives at least $\lceil \pi D^2/(2\sqrt3)+0.0182D\rceil$ points at diameter strictly below $D$ for $D\ge200000$. The note includes a comparison with stronger asymptotic bounds.
+- [Reproduction guide and results](notes/exchanges/README.md) lists the exact finite checks and the floating-point experiments separately.
+
+### Earlier notes
+
 - [Chains of removed interior points](notes/interior-chains.md) considers adding a point or losing the prescribed hull properties at the same point count, with diameter at most $D=D_n$. A chain of removed interior points with steps shorter than 6 spans $\Omega(D)$ if the new packing stays within a fixed distance $h_0<\sqrt3-1$ of the old hull, or if a contiguous arc of $\eta D$ old corners survives for fixed $\eta>0$. Without either restriction the lower bound is $(2\sqrt{2(\sqrt3-1)}-o(1))\sqrt D$.
 - [Rotating part of a filling](notes/rotation-graph.md) treats a hypothetical optimal regular odd polygon with a strict filling. Draw an arrow from $x$ to $y\ne x$ if rotating $x$ by one polygon step puts it less than one unit from $y$. One simple directed cycle contains all points that obstruct reflections of corners. Section 9 gives a dense nonoptimal example showing why the cycle alone is insufficient.
 - [Preserving a boundary layer](notes/boundary-core.md) considers a hypothetical globally optimal unit-sided polygon with a strict interior filling. If all interior points of depth at most $1+\sqrt3/2$ stay fixed, at most $n$ points fit at diameter $D_n$ anywhere in the plane. At equality the new hull again has $k$ unit sides. If an extra point fits even after changing the entire boundary, the removed points must contain a chain with steps shorter than 4 spanning at least $(2\sqrt[4]{3}-o(1))\sqrt D$. Section 9 gives a chain spanning at least $c\sqrt D$ using only removed interior points. If all corners stay fixed and an extra point fits, the removed interior points must contain a chain with steps shorter than 2 spanning at least $(\sqrt3/2-o(1))D_n$. The proof uses [completions of a fixed interior](notes/second-contour.md).

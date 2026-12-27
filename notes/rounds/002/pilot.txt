@@ -1,0 +1,17 @@
+graph checks=10116
+k=101, window=54, cases=202, isolated=200, deficient after dropping isolated=26
+  sizes={2: 2, 14: 24}, two-point alternatives for larger witnesses=24/24
+  first (rotation, kept, W, N) = (25, 0, [2, 3], [17])
+k=101, ring paths checked for t=1..49
+k=151, window=79, cases=302, isolated=300, deficient after dropping isolated=37
+  sizes={2: 2, 20: 18, 21: 17}, two-point alternatives for larger witnesses=35/35
+  first (rotation, kept, W, N) = (39, 75, [0, 1], [62])
+k=151, ring paths checked for t=1..74
+k=201, window=104, cases=402, isolated=400, deficient after dropping isolated=53
+  sizes={2: 4, 26: 25, 27: 24}, two-point alternatives for larger witnesses=49/49
+  first (rotation, kept, W, N) = (51, 0, [2, 3], [32])
+k=201, ring paths checked for t=1..99
+k=501, window=254, cases=1002, isolated=1000, deficient after dropping isolated=126
+  sizes={2: 2, 64: 124}, two-point alternatives for larger witnesses=124/124
+  first (rotation, kept, W, N) = (125, 0, [2, 3], [80])
+k=501, ring paths checked for t=1..249
