@@ -10,6 +10,12 @@
 
 The [research notes](notes/README.md) are working drafts in Russian. The general question remains open in this collection. The latest arguments can be checked separately.
 
+### Depth and rearrangement of rows
+
+[Round 7](notes/rounds/007/README.md) extends the matching test to trial sets with at most $(1/3-\epsilon)k$ unit pairs. The [depth estimate](notes/rounds/007/09-force.md) also allows an arbitrary number of unit pairs up to depth $2.7948477$.
+
+A [distribution argument](notes/rounds/007/13-oscillation.md) treats rows at any fixed finite list of depths. It uses the depth of a point and its position along a boundary side. Under a [bound on total depth](notes/rounds/007/14-excess.md), a pinned group in a nearly full packing forces a two-dimensional component in the limiting distribution on its inner chain. This leads to a [strip packing problem](notes/rounds/007/16-wall.md) with one free wall. The general existence of a pinned group remains open. Run the finite checks with `python3 -B notes/exchanges/check_round_seven.py`.
+
 ### Exchanges and loops
 
 [Round 6](notes/rounds/006/README.md) gives a necessary matching condition for a hypothetical strict filling at the critical size. Remove one of the $k$ boundary points. Take any trial set of interior points at distance at least one from each other and from the remaining boundary. If the set has at most $(3/10-\epsilon)k$ unit pairs for a fixed $\epsilon>0$, then for sufficiently large diameter each trial point can be [matched to a distinct original interior point](notes/rounds/006/22-sharper.md) at distance strictly below one. This also holds under a [condition on pairs away from the boundary](notes/rounds/006/20-global.md). [Equality in Hall's condition](notes/rounds/006/21-tight.md) imposes extra restrictions. A trial set contradicting these conditions has yet to be constructed.
