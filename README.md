@@ -10,6 +10,12 @@
 
 The [research notes](notes/README.md) are working drafts in Russian. The general question remains open in this collection. The latest arguments can be checked separately.
 
+### Strict fillings and pinned points
+
+[Round 4](notes/rounds/004/README.md) checks the reduction to an equilateral convex boundary and gives a [finite test for strict fillings](notes/rounds/004/12-release.md). For a fixed polygon and a given number of interior points, it suffices to consider placements whose unit contacts have full rank in the interior coordinates. Repeated linear feasibility tests determine whether all interior contacts can be released. The missing step is to prove that a nonempty pinned subset always survives at the target size for every sufficiently large candidate.
+
+A [separate bound](notes/rounds/004/08-crystal.md) forces exact triangles in packings with enough active constraints. [Taking convex combinations](notes/rounds/004/11-mixture.md) explains why the triangles can disappear in the original packing. Run the finite examples with `python3 -B notes/exchanges/check_round_four.py` from the repository root.
+
 ### Translated packings and paths across parallel cuts
 
 [Research map](notes/MASTER-PLAN.md) · [Round 1](notes/rounds/001/README.md) · [Round 2](notes/rounds/002/README.md) · [Round 3](notes/rounds/003/README.md) · [Checks and limits](notes/VERIFIED.md)
