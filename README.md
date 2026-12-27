@@ -10,6 +10,12 @@
 
 The [research notes](notes/README.md) are working drafts in Russian. The general question remains open in this collection. The latest arguments can be checked separately.
 
+### Minimum depth and contacts in a strip
+
+[Round 10](notes/rounds/010/README.md) bounds the [minimum radial gap](notes/rounds/010/14-four.md) by $2\sqrt3-o(1)$ from below in every direction under the sublinear depth and size assumptions of Round 9. The proof counts contacts on five nearly triangular rows and uses strict convexity in the finite configurations. A [strip argument](notes/rounds/010/15-gates.md) limits the dimension of infinitesimal motions at the first attainment of certain rational densities. A [matching criterion](notes/rounds/010/11-cover.md) uses distances just below two and exact contacts in one disk.
+
+The existence of a pinned subset without an extra constraint remains open. Run `python3 -B notes/exchanges/check_round_ten.py --tables` for the finite checks. The strip tables require Node.js.
+
 ### Depth and arithmetic subsets
 
 [Round 9](notes/rounds/009/README.md) raises the [depth threshold](notes/rounds/009/04-triangle.md) to $3.6001$ and allows $o(D)$ exceptions of arbitrary depth. A [bound for strictly convex unit chains](notes/rounds/009/10-arcs.md) and a [count of support contacts](notes/rounds/009/12-orbits.md) give a matching criterion for up to $D^{1/3+1/10000}$ arithmetic subsets of arbitrary size and depth. A [combined criterion](notes/rounds/009/14-exchange.md) only restricts points beyond the threshold, using the number of trial points in one interior disk.
