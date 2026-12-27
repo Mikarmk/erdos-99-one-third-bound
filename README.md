@@ -10,6 +10,12 @@
 
 The [research notes](notes/README.md) are working drafts in Russian. The general question remains open in this collection. The latest arguments can be checked separately.
 
+### Opposite sides and the lattice inside the packing
+
+[Round 8](notes/rounds/008/README.md) raises the [depth threshold](notes/rounds/008/04-triangle.md) for unrestricted trial sets to $3.223$ and gives a [matching criterion](notes/rounds/008/13-grains.md) for lattice subsets at arbitrary depth. For a regular boundary, the [number of contacts](notes/rounds/008/20-regular.md) with a single set having rational squared distances is bounded by an absolute constant. For odd order the [explicit bound is 26](notes/rounds/008/21-circles.md) with distinct vertices on both sides. A [face area argument](notes/rounds/008/22-faces.md) treats sparse trials on any admissible boundary. In a nearly full packing under the strict filling hypothesis, a pinned group would need [at least $(1-o(1))k$ points](notes/rounds/008/09-force.md) deeper than $3\sqrt3/2$, where $k$ is the number of boundary vertices.
+
+Freeing a wall in a straight strip can [preserve density on an open set](notes/rounds/008/07-envelopes.md). Under additional bounds on depth, the relevant interval must exhibit continuous, nonconstant density. [Opposite boundary profiles](notes/rounds/008/15-profiles.md) and [the lattice at depth](notes/rounds/008/17-seam.md) impose further restrictions. The general existence of a pinned group is still open. Run selected finite checks with `python3 -B notes/exchanges/check_round_eight.py`.
+
 ### Depth and rearrangement of rows
 
 [Round 7](notes/rounds/007/README.md) extends the matching test to trial sets with at most $(1/3-\epsilon)k$ unit pairs. The [depth estimate](notes/rounds/007/09-force.md) also allows an arbitrary number of unit pairs up to depth $2.7948477$.
