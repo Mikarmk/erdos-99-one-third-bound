@@ -10,6 +10,12 @@
 
 The [research notes](notes/README.md) are working drafts in Russian. The general question remains open in this collection. The latest arguments can be checked separately.
 
+### Pinned subsets and an additional force
+
+[Round 5](notes/rounds/005/README.md) studies what must happen if the release test from Round 4 removes every interior point at the critical size. A [connected subsystem](notes/rounds/005/01-stresses.md) then admits a motion, but a single additional inequality on the velocity of one point rules out every nonzero motion. The [size estimate](notes/rounds/005/11-size.md) for such a system with an inward force is at least $(3\sqrt{3}/2-o(1))D$, where $D$ is the diameter. Proving that some subsystem is pinned by its unit contacts alone remains open.
+
+The [first layer](notes/rounds/005/10-flip.md) has at most as many points as the boundary in a suitable extremal placement. [Examples below the critical size](notes/rounds/005/08-counter.md) show that a complete first layer is compatible with release. Run the finite checks with `python3 -B notes/exchanges/check_round_five.py`.
+
 ### Strict fillings and pinned points
 
 [Round 4](notes/rounds/004/README.md) checks the reduction to an equilateral convex boundary and gives a [finite test for strict fillings](notes/rounds/004/12-release.md). For a fixed polygon and a given number of interior points, it suffices to consider placements whose unit contacts have full rank in the interior coordinates. Repeated linear feasibility tests determine whether all interior contacts can be released. The missing step is to prove that a nonempty pinned subset always survives at the target size for every sufficiently large candidate.
